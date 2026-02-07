@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Would you be my valentine?</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: #ffe6f2;
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+    .character {
+      margin-bottom: 40px;
+      width: 120px;
+      height: 120px;
+    }
+    .question {
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      color: #d6336c;
+      font-weight: bold;
+      text-shadow: 1px 1px 0 #fff;
+    }
+    .button-group {
+      display: flex;
+      gap: 30px;
+    }
+    .btn {
+      padding: 18px 40px;
+      font-size: 1.5rem;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s;
+      font-weight: bold;
+      box-shadow: 2px 2px 8px #d6336c33;
+    }
+    .btn-yes {
+      background: #ffb3c6;
+      color: #d6336c;
+    }
+    .btn-no {
+      background: #fff;
+      color: #d6336c;
+    }
+  </style>
+</head>
+<body>
+  <div class="question">Would you be my valentine?</div>
+  <svg class="character" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="55" fill="#fff0f6" stroke="#d6336c" stroke-width="4"/>
+    <ellipse cx="60" cy="80" rx="30" ry="18" fill="#ffb3c6"/>
+    <circle cx="45" cy="55" r="8" fill="#fff"/>
+    <circle cx="75" cy="55" r="8" fill="#fff"/>
+    <circle cx="45" cy="55" r="4" fill="#d6336c"/>
+    <circle cx="75" cy="55" r="4" fill="#d6336c"/>
+    <ellipse cx="60" cy="70" rx="8" ry="4" fill="#d6336c"/>
+    <ellipse cx="60" cy="70" rx="4" ry="2" fill="#fff"/>
+    <ellipse cx="40" cy="90" rx="6" ry="3" fill="#fff"/>
+    <ellipse cx="80" cy="90" rx="6" ry="3" fill="#fff"/>
+  </svg>
+  <div class="button-group">
+    <button class="btn btn-yes" id="yesBtn">Yes</button>
+    <button class="btn btn-no" id="noBtn">No</button>
+  </div>
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    let noBtnMoving = false;
+
+    noBtn.addEventListener('mouseenter', (e) => {
+      noBtnMoving = true;
+    });
+    noBtn.addEventListener('mousemove', (e) => {
+      if (!noBtnMoving) return;
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    });
+    noBtn.addEventListener('mouseleave', () => {
+      noBtnMoving = false;
+    });
+
+    yesBtn.addEventListener('mousemove', (e) => {
+      yesBtn.style.transform = 'scale(2.2)';
+    });
+    yesBtn.addEventListener('mouseleave', () => {
+      yesBtn.style.transform = 'scale(1)';
+    });
+    yesBtn.addEventListener('click', () => {
+      window.location.href = 'happy.html';
+    });
+  </script>
+</body>
+</html>
