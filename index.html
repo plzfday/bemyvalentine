@@ -10,36 +10,63 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 100vh;
+      min-height: 100vh;
       background: #ffe6f2;
       margin: 0;
       font-family: 'Comic Sans MS', cursive, sans-serif;
+      box-sizing: border-box;
+      padding: 0;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      max-width: 100vw;
+      max-height: 100vh;
     }
     .character {
-      margin-bottom: 40px;
-      width: 120px;
-      height: 120px;
+      margin-bottom: 6vw;
+      width: 28vw;
+      height: 28vw;
+      max-width: 140px;
+      max-height: 140px;
+      min-width: 80px;
+      min-height: 80px;
     }
     .question {
-      font-size: 2.2rem;
-      margin-bottom: 30px;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      margin-bottom: clamp(18px, 4vw, 36px);
       color: #d6336c;
       font-weight: bold;
       text-shadow: 1px 1px 0 #fff;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      text-align: center;
+      max-width: 90vw;
+      box-sizing: border-box;
     }
     .button-group {
       display: flex;
-      gap: 30px;
+      gap: 6vw;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      margin: 0 auto;
+      min-height: 100px;
     }
     .btn {
-      padding: 18px 40px;
-      font-size: 1.5rem;
+      padding: clamp(12px, 2vw, 24px) clamp(24px, 4vw, 48px);
+      font-size: clamp(1rem, 2vw, 1.5rem);
       border-radius: 30px;
       border: none;
       cursor: pointer;
       transition: transform 0.2s;
       font-weight: bold;
       box-shadow: 2px 2px 8px #d6336c33;
+      min-width: 80px;
+      min-height: 40px;
+      max-width: 160px;
+      max-height: 60px;
     }
     .btn-yes {
       background: #ffb3c6;
@@ -48,6 +75,33 @@
     .btn-no {
       background: #fff;
       color: #d6336c;
+    }
+    @media (max-width: 600px) {
+      body {
+        padding: 0 2vw;
+      }
+      .character {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 16px;
+      }
+      .question {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+      }
+      .button-group {
+        gap: 8px;
+        flex-direction: column;
+        align-items: center;
+      }
+      .btn {
+        padding: 10px 12px;
+        font-size: 1rem;
+        min-width: 48px;
+        min-height: 32px;
+        max-width: 100px;
+        max-height: 48px;
+      }
     }
   </style>
 </head>
@@ -74,19 +128,30 @@
     const yesBtn = document.getElementById('yesBtn');
     let noBtnMoving = false;
 
-    noBtn.addEventListener('mouseenter', (e) => {
-      noBtnMoving = true;
-    });
-    noBtn.addEventListener('mousemove', (e) => {
-      if (!noBtnMoving) return;
-      const x = Math.random() * (window.innerWidth - 120);
-      const y = Math.random() * (window.innerHeight - 60);
-      noBtn.style.position = 'absolute';
+    function moveNoBtn() {
+      const group = document.querySelector('.button-group');
+      const groupRect = group.getBoundingClientRect();
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+      // 사방팔방으로 움직이도록 그룹 영역을 넘어 화면 전체로 이동
+      const minX = 0;
+      const minY = 0;
+      const maxX = window.innerWidth - btnWidth;
+      const maxY = window.innerHeight - btnHeight;
+      const x = Math.random() * (maxX - minX) + minX;
+      const y = Math.random() * (maxY - minY) + minY;
+      noBtn.style.position = 'fixed';
       noBtn.style.left = `${x}px`;
       noBtn.style.top = `${y}px`;
+    }
+    noBtn.addEventListener('mouseenter', () => {
+      moveNoBtn();
     });
-    noBtn.addEventListener('mouseleave', () => {
-      noBtnMoving = false;
+    noBtn.addEventListener('mousemove', () => {
+      moveNoBtn();
+    });
+    noBtn.addEventListener('touchstart', () => {
+      moveNoBtn();
     });
 
     yesBtn.addEventListener('mousemove', (e) => {
